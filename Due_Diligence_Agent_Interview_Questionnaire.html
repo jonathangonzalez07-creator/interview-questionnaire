@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Due Diligence Agent - Interview Questionnaire</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --primary: #4F46E5;
+    --primary-light: #EEF2FF;
+    --primary-dark: #3730A3;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+    --v1: #8B5CF6;
+    --v2: #EC4899;
+    --v3: #F59E0B;
+    --v4: #10B981;
+    --screening: #3B82F6;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    min-height: 100vh;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(79,70,229,0.3);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .header-logo {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .header-title { font-size: 16px; font-weight: 700; }
+  .header-sub { font-size: 11px; opacity: 0.8; }
+
+  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .session-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .sync-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    opacity: 0.9;
+  }
+  .sync-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #86EFAC;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .timer-display {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: monospace;
+    letter-spacing: 1px;
+  }
+  .timer-display.running { color: #86EFAC; }
+  .timer-display.paused { color: #FCD34D; }
+
+  .btn-sm {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    border-radius: 7px;
+    padding: 5px 11px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .btn-sm:hover { background: rgba(255,255,255,0.3); }
+
+  .progress-bar-wrap { background: rgba(0,0,0,0.2); height: 3px; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #A5F3FC, #86EFAC); transition: width 0.4s ease; }
+
+  /* LANDING */
+  .landing {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 24px;
+  }
+  .landing-card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid var(--gray-200);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .landing-hero {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    padding: 36px;
+    color: white;
+    text-align: center;
+  }
+  .landing-hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+  .landing-hero p { font-size: 14px; opacity: 0.85; line-height: 1.6; }
+  .landing-body { padding: 32px; }
+  .landing-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .landing-option {
+    border: 2px solid var(--gray-200);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .landing-option:hover { border-color: var(--primary); background: var(--primary-light); }
+  .landing-option-icon { font-size: 28px; margin-bottom: 10px; }
+  .landing-option-title { font-size: 15px; font-weight: 700; color: var(--gray-800); margin-bottom: 4px; }
+  .landing-option-desc { font-size: 12px; color: var(--gray-500); line-height: 1.4; }
+
+  .join-section { margin-top: 8px; }
+  .join-label { font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 8px; }
+  .join-input-row { display: flex; gap: 10px; }
+  .join-input {
+    flex: 1;
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: monospace;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .join-input:focus { border-color: var(--primary); }
+  .btn-join {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-join:hover { background: var(--primary-dark); }
+  .btn-join:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .divider-or {
+    text-align: center;
+    color: var(--gray-400);
+    font-size: 12px;
+    margin: 20px 0;
+    position: relative;
+  }
+  .divider-or::before, .divider-or::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 42%;
+    height: 1px;
+    background: var(--gray-200);
+  }
+  .divider-or::before { left: 0; }
+  .divider-or::after { right: 0; }
+
+  /* MAIN APP */
+  .app { display: none; }
+  .app.visible { display: block; }
+
+  .layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sidebar-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  .sidebar-card-header {
+    padding: 10px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--gray-500);
+    border-bottom: 1px solid var(--gray-100);
+    background: var(--gray-50);
+  }
+
+  .nav-section { padding: 6px; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 12px;
+    color: var(--gray-600);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+  .nav-item:hover { background: var(--gray-50); color: var(--gray-800); }
+  .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+  .nav-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .nav-badge {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .score-widget { padding: 10px; }
+  .score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 11px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .score-row:last-child { border-bottom: none; }
+  .score-label { color: var(--gray-600); font-weight: 500; }
+  .score-val { font-weight: 700; font-size: 12px; }
+  .score-bar { height: 3px; background: var(--gray-200); border-radius: 2px; margin-top: 2px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 2px; transition: width 0.4s; }
+
+  .active-users { padding: 10px; }
+  .user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    margin: 2px;
+    color: white;
+  }
+  .user-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.7); }
+
+  .main { display: flex; flex-direction: column; gap: 18px; }
+
+  .section-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    display: none;
+  }
+  .section-card.active { display: block; }
+
+  .section-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 17px; font-weight: 700; color: var(--gray-900); }
+  .section-desc { font-size: 12px; color: var(--gray-500); margin-top: 3px; line-height: 1.5; }
+  .section-meta { margin-left: auto; text-align: right; flex-shrink: 0; }
+  .section-meta-label { font-size: 10px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px; }
+  .section-meta-val { font-size: 18px; font-weight: 800; color: var(--primary); }
+
+  .question-list { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+  .question-card {
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .question-card:hover { border-color: var(--gray-300); }
+  .question-card.scored { border-color: #6EE7B7; }
+
+  .question-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    background: var(--gray-50);
+  }
+  .q-num {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .q-num.core { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+  .q-num.exercise { background: linear-gradient(135deg, #10B981, #3B82F6); font-size: 9px; }
+  .q-text { font-size: 13px; color: var(--gray-800); line-height: 1.5; flex: 1; font-weight: 500; }
+  .q-badge { font-size: 9px; padding: 2px 7px; border-radius: 8px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .q-badge.core { background: #FEF3C7; color: #92400E; }
+  .q-badge.exercise { background: #D1FAE5; color: #065F46; }
+  .q-expand-icon { margin-left: auto; color: var(--gray-400); font-size: 14px; flex-shrink: 0; transition: transform 0.2s; }
+  .question-card.open .q-expand-icon { transform: rotate(180deg); }
+
+  .score-display {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+    flex-shrink: 0; margin-left: 6px;
+  }
+  .score-display.s1 { background: #FEE2E2; color: var(--danger); }
+  .score-display.s2 { background: #FED7AA; color: #C2410C; }
+  .score-display.s3 { background: #FEF3C7; color: #92400E; }
+  .score-display.s4 { background: #ECFDF5; color: #065F46; }
+  .score-display.s5 { background: #D1FAE5; color: var(--success); }
+  .score-display.empty { background: var(--gray-100); color: var(--gray-400); font-size: 9px; }
+
+  .question-body { padding: 14px; border-top: 1px solid var(--gray-100); display: none; }
+  .question-body.open { display: block; }
+
+  .scoring-section { margin-bottom: 14px; }
+  .scoring-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gray-400); margin-bottom: 8px; }
+
+  .score-options { display: flex; gap: 6px; flex-wrap: wrap; }
+  .score-btn {
+    flex: 1; min-width: 50px;
+    padding: 9px 6px;
+    border-radius: 8px;
+    border: 2px solid var(--gray-200);
+    background: white;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    font-size: 13px; font-weight: 600;
+    color: var(--gray-600);
+  }
+  .score-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+  .score-btn.selected-1 { border-color: var(--danger); background: #FEF2F2; color: var(--danger); }
+  .score-btn.selected-2 { border-color: #F97316; background: #FFF7ED; color: #C2410C; }
+  .score-btn.selected-3 { border-color: var(--warning); background: #FFFBEB; color: #92400E; }
+  .score-btn.selected-4 { border-color: #84CC16; background: #F7FEE7; color: #365314; }
+  .score-btn.selected-5 { border-color: var(--success); background: #ECFDF5; color: #065F46; }
+
+  .score-labels { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .score-label-item { flex: 1; min-width: 50px; font-size: 9px; text-align: center; color: var(--gray-400); }
+
+  .criteria-list { display: flex; flex-direction: column; gap: 5px; }
+  .criteria-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 7px 9px; border-radius: 7px;
+    font-size: 11px; line-height: 1.4;
+  }
+  .criteria-item.c1 { background: #FEF2F2; color: #991B1B; }
+  .criteria-item.c3 { background: #FFFBEB; color: #92400E; }
+  .criteria-item.c5 { background: #ECFDF5; color: #065F46; }
+  .criteria-item.c-ex { background: #EFF6FF; color: #1E40AF; }
+  .criteria-score { font-weight: 800; font-size: 13px; flex-shrink: 0; }
+
+  .notes-area {
+    width: 100%; border: 1px solid var(--gray-200); border-radius: 7px;
+    padding: 9px 11px; font-size: 12px; font-family: inherit;
+    resize: vertical; min-height: 60px; color: var(--gray-700);
+    outline: none; transition: border-color 0.2s; margin-top: 10px;
+  }
+  .notes-area:focus { border-color: var(--primary); }
+  .notes-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gray-400); margin-bottom: 5px; }
+
+  .red-flag-toggle {
+    display: flex; align-items: center; gap: 7px;
+    margin-top: 10px; cursor: pointer; font-size: 12px;
+    color: var(--gray-600); user-select: none;
+  }
+  .red-flag-toggle input { display: none; }
+  .toggle-pill {
+    width: 32px; height: 18px; background: var(--gray-300);
+    border-radius: 9px; position: relative; transition: background 0.2s;
+  }
+  .toggle-pill::after {
+    content: ''; position: absolute;
+    width: 14px; height: 14px; background: white;
+    border-radius: 50%; top: 2px; left: 2px;
+    transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .red-flag-toggle input:checked + .toggle-pill { background: var(--danger); }
+  .red-flag-toggle input:checked + .toggle-pill::after { transform: translateX(14px); }
+
+  .exercise-card {
+    background: linear-gradient(135deg, #EFF6FF, #ECFDF5);
+    border: 1px solid #BFDBFE; border-radius: 10px;
+    padding: 14px; margin-bottom: 10px;
+  }
+  .exercise-instruction {
+    font-size: 12px; color: var(--gray-600); line-height: 1.5;
+    padding: 9px; background: white; border-radius: 7px;
+    border-left: 3px solid var(--primary); margin-bottom: 8px; font-style: italic;
+  }
+  .exercise-note {
+    font-size: 11px; color: #1E40AF; background: #DBEAFE;
+    padding: 7px 9px; border-radius: 5px;
+  }
+
+  .overview-hero {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    padding: 28px; color: white;
+  }
+  .overview-hero h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .overview-hero p { font-size: 13px; opacity: 0.9; line-height: 1.6; }
+  .overview-body { padding: 20px; }
+  .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .overview-item {
+    padding: 14px; background: var(--gray-50);
+    border-radius: 9px; border: 1px solid var(--gray-200);
+  }
+  .overview-item-icon { font-size: 18px; margin-bottom: 6px; }
+  .overview-item-title { font-size: 12px; font-weight: 700; color: var(--gray-800); margin-bottom: 3px; }
+  .overview-item-desc { font-size: 11px; color: var(--gray-500); line-height: 1.4; }
+  .overview-why {
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    border: 1px solid #F59E0B; border-radius: 9px; padding: 14px;
+  }
+  .overview-why-title { font-size: 12px; font-weight: 700; color: #92400E; margin-bottom: 5px; }
+  .overview-why-text { font-size: 12px; color: #78350F; line-height: 1.5; }
+
+  .verdict-banner { border-radius: 10px; padding: 18px; text-align: center; margin-top: 14px; }
+  .verdict-banner.pass { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); border: 2px solid #6EE7B7; }
+  .verdict-banner.fail { background: linear-gradient(135deg, #FEE2E2, #FECACA); border: 2px solid #FCA5A5; }
+  .verdict-banner.pending { background: linear-gradient(135deg, #F3F4F6, #E5E7EB); border: 2px solid var(--gray-300); }
+  .verdict-title { font-size: 18px; font-weight: 800; margin-bottom: 5px; }
+  .verdict-banner.pass .verdict-title { color: #065F46; }
+  .verdict-banner.fail .verdict-title { color: #991B1B; }
+  .verdict-banner.pending .verdict-title { color: var(--gray-600); }
+  .verdict-sub { font-size: 12px; color: var(--gray-600); }
+
+  .btn-primary {
+    background: var(--primary); color: white; border: none;
+    border-radius: 9px; padding: 11px 22px; font-size: 13px;
+    font-weight: 600; cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    background: white; color: var(--gray-700); border: 1px solid var(--gray-300);
+    border-radius: 9px; padding: 11px 22px; font-size: 13px;
+    font-weight: 600; cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btn-secondary:hover { background: var(--gray-50); }
+
+  .nav-buttons {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 22px; border-top: 1px solid var(--gray-100);
+  }
+
+  .divider { height: 1px; background: var(--gray-100); margin: 10px 0; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 7px; border-radius: 5px; font-size: 10px; font-weight: 600;
+  }
+  .tag-screening { background: #DBEAFE; color: #1E40AF; }
+  .tag-v1 { background: #EDE9FE; color: #5B21B6; }
+  .tag-v2 { background: #FCE7F3; color: #9D174D; }
+  .tag-v3 { background: #FEF3C7; color: #92400E; }
+  .tag-v4 { background: #D1FAE5; color: #065F46; }
+
+  .toast {
+    position: fixed; bottom: 20px; right: 20px;
+    background: var(--gray-800); color: white;
+    padding: 10px 16px; border-radius: 9px;
+    font-size: 12px; font-weight: 500;
+    opacity: 0; transform: translateY(10px);
+    transition: all 0.3s; z-index: 999;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .candidate-name-input {
+    border: 2px solid var(--gray-200); border-radius: 9px;
+    padding: 8px 12px; font-size: 13px; font-family: inherit;
+    outline: none; transition: border-color 0.2s; width: 100%;
+    margin-bottom: 12px;
+  }
+  .candidate-name-input:focus { border-color: var(--primary); }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .landing-options { grid-template-columns: 1fr; }
+  }
+
+  .collab-note {
+    background: #EFF6FF; border: 1px solid #BFDBFE;
+    border-radius: 9px; padding: 12px 14px; margin-bottom: 16px;
+    font-size: 12px; color: #1E40AF; line-height: 1.5;
+  }
+  .collab-note strong { font-weight: 700; }
+
+  .session-info {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: 9px; padding: 12px 14px; margin-bottom: 16px;
+    font-size: 12px; color: var(--gray-600);
+  }
+  .session-code {
+    font-family: monospace; font-size: 18px; font-weight: 800;
+    color: var(--primary); letter-spacing: 3px; display: block;
+    margin: 6px 0;
+  }
+
+  .storage-notice {
+    background: #FEF3C7; border: 1px solid #F59E0B;
+    border-radius: 9px; padding: 12px 14px; margin-bottom: 16px;
+    font-size: 12px; color: #92400E; line-height: 1.5;
+  }
+  .storage-notice strong { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-logo">🔍</div>
+      <div>
+        <div class="header-title">Due Diligence Agent Interview</div>
+        <div class="header-sub">Collaborative Interview Tool · TELUS Digital</div>
+      </div>
+    </div>
+    <div class="header-right" id="headerRight" style="display:none;">
+      <div class="sync-indicator">
+        <div class="sync-dot" id="syncDot"></div>
+        <span id="syncLabel">Ready</span>
+      </div>
+      <div class="session-badge" id="sessionBadge">—</div>
+      <div class="timer-display" id="timerDisplay">00:00</div>
+      <button class="btn-sm" id="timerBtn" onclick="toggleTimer()">▶ Start</button>
+      <button class="btn-sm" onclick="resetTimer()">↺</button>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- LANDING -->
+<div id="landingPage">
+  <div class="landing">
+    <div class="landing-card">
+      <div class="landing-hero">
+        <div style="font-size:40px;margin-bottom:12px;">🔍</div>
+        <h1>Interview Questionnaire</h1>
+        <p>Due Diligence Agent · TELUS Digital<br>Collaborative real-time interview tool</p>
+      </div>
+      <div class="landing-body">
+        <div class="collab-note">
+          <strong>📡 Real-time Collaboration:</strong> Multiple interviewers can join the same session and see all scores, notes, and red flags update live.
+        </div>
+
+        <div class="storage-notice">
+          <strong>💾 Note:</strong> Data is stored locally on your computer. Each browser/device has its own data. Share the session code with team members using the same device or browser.
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label style="font-size:12px;font-weight:600;color:var(--gray-700);display:block;margin-bottom:6px;">Your Name (Interviewer)</label>
+          <input type="text" class="candidate-name-input" id="interviewerName" placeholder="e.g. Maria Garcia" style="margin-bottom:0;">
+        </div>
+
+        <div class="landing-options">
+          <div class="landing-option" onclick="createSession()">
+            <div class="landing-option-icon">✨</div>
+            <div class="landing-option-title">New Interview</div>
+            <div class="landing-option-desc">Start a fresh interview session and get a shareable code</div>
+          </div>
+          <div class="landing-option" onclick="focusJoin()">
+            <div class="landing-option-icon">🔗</div>
+            <div class="landing-option-title">Join Session</div>
+            <div class="landing-option-desc">Enter a session code to join an existing interview</div>
+          </div>
+        </div>
+
+        <div class="divider-or">or join with code</div>
+
+        <div class="join-section">
+          <div class="join-label">Session Code</div>
+          <div class="join-input-row">
+            <input type="text" class="join-input" id="joinCode" placeholder="ABC123" maxlength="6" oninput="this.value=this.value.toUpperCase()">
+            <button class="btn-join" id="joinBtn" onclick="joinSession()">Join →</button>
+          </div>
+          <div id="joinError" style="font-size:11px;color:var(--danger);margin-top:6px;display:none;"></div>
+        </div>
+
+        <div style="margin-top:20px;padding:14px;background:var(--gray-50);border-radius:9px;border:1px solid var(--gray-200);">
+          <div style="font-size:11px;font-weight:700;color:var(--gray-600);margin-bottom:8px;">📋 Interview Overview</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="tag tag-screening">📍 Screening Q1–6</span>
+            <span class="tag tag-v1">💪 We Get It Done Q7–9</span>
+            <span class="tag tag-v2">🌸 No Drama Q10–12</span>
+            <span class="tag tag-v3">🏆 Customer > Team Q13–16</span>
+            <span class="tag" style="background:#D1FAE5;color:#065F46">🎯 Exercises Ex1–2</span>
+            <span class="tag tag-v4">🚀 Not Just a Job Q17–22</span>
+          </div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:8px;">22 questions + 2 exercises · 39–44 minutes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app" id="mainApp">
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">Navigation</div>
+        <div class="nav-section">
+          <button class="nav-item active" onclick="showSection('overview')" id="nav-overview">
+            <span class="nav-dot" style="background:#6366F1"></span>Role Overview
+          </button>
+          <button class="nav-item" onclick="showSection('screening')" id="nav-screening">
+            <span class="nav-dot" style="background:var(--screening)"></span>Screening
+            <span class="nav-badge tag-screening">Q1–6</span>
+          </button>
+          <button class="nav-item" onclick="showSection('v1')" id="nav-v1">
+            <span class="nav-dot" style="background:var(--v1)"></span>We Get It Done
+            <span class="nav-badge tag-v1">Q7–9</span>
+          </button>
+          <button class="nav-item" onclick="showSection('v2')" id="nav-v2">
+            <span class="nav-dot" style="background:var(--v2)"></span>No Drama, Good Karma
+            <span class="nav-badge tag-v2">Q10–12</span>
+          </button>
+          <button class="nav-item" onclick="showSection('v3')" id="nav-v3">
+            <span class="nav-dot" style="background:var(--v3)"></span>Customer > Team > Ego
+            <span class="nav-badge tag-v3">Q13–16</span>
+          </button>
+          <button class="nav-item" onclick="showSection('exercises')" id="nav-exercises">
+            <span class="nav-dot" style="background:var(--success)"></span>Exercises
+            <span class="nav-badge" style="background:#D1FAE5;color:#065F46">Ex1–2</span>
+          </button>
+          <button class="nav-item" onclick="showSection('v4')" id="nav-v4">
+            <span class="nav-dot" style="background:var(--v4)"></span>It's Not Just a Job
+            <span class="nav-badge tag-v4">Q17–22</span>
+          </button>
+          <button class="nav-item" onclick="showSection('decision')" id="nav-decision">
+            <span class="nav-dot" style="background:var(--gray-500)"></span>Hiring Decision
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">Live Score Summary</div>
+        <div class="score-widget">
+          <div class="score-row">
+            <div><div class="score-label">Screening</div><div class="score-bar"><div class="score-bar-fill" id="bar-screening" style="width:0%;background:var(--screening)"></div></div></div>
+            <div class="score-val" id="val-screening" style="color:var(--screening)">—</div>
+          </div>
+          <div class="score-row">
+            <div><div class="score-label">We Get It Done</div><div class="score-bar"><div class="score-bar-fill" id="bar-v1" style="width:0%;background:var(--v1)"></div></div></div>
+            <div class="score-val" id="val-v1" style="color:var(--v1)">—</div>
+          </div>
+          <div class="score-row">
+            <div><div class="score-label">No Drama</div><div class="score-bar"><div class="score-bar-fill" id="bar-v2" style="width:0%;background:var(--v2)"></div></div></div>
+            <div class="score-val" id="val-v2" style="color:var(--v2)">—</div>
+          </div>
+          <div class="score-row">
+            <div><div class="score-label">Customer > Team</div><div class="score-bar"><div class="score-bar-fill" id="bar-v3" style="width:0%;background:var(--v3)"></div></div></div>
+            <div class="score-val" id="val-v3" style="color:var(--v3)">—</div>
+          </div>
+          <div class="score-row">
+            <div><div class="score-label">Exercises</div><div class="score-bar"><div class="score-bar-fill" id="bar-ex" style="width:0%;background:var(--success)"></div></div></div>
+            <div class="score-val" id="val-ex" style="color:var(--success)">—</div>
+          </div>
+          <div class="score-row">
+            <div><div class="score-label">It's Not Just a Job</div><div class="score-bar"><div class="score-bar-fill" id="bar-v4" style="width:0%;background:var(--v4)"></div></div></div>
+            <div class="score-val" id="val-v4" style="color:var(--v4)">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">Red Flags</div>
+        <div class="score-widget">
+          <div style="font-size:22px;font-weight:800;text-align:center;" id="redFlagCount">0</div>
+          <div style="font-size:10px;color:var(--gray-500);text-align:center;margin-bottom:6px;">flags detected</div>
+          <div style="font-size:10px;color:var(--gray-500);line-height:1.4;">≥3 flags = recommend rejection</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+      <!-- OVERVIEW -->
+      <div class="section-card active" id="section-overview">
+        <div class="overview-hero">
+          <h2>🔍 Due Diligence Agent</h2>
+          <p>In this role, the Due Diligence Agent verifies that customers are who they say they are and that their activities are legitimate. This position helps protect our company and customers from financial crime by reviewing documents, checking for red flags, and making approval/rejection decisions.</p>
+        </div>
+        <div class="overview-body">
+          <div id="sessionInfoBlock" class="session-info" style="display:none;">
+            <div style="font-size:11px;font-weight:600;color:var(--gray-500);">SESSION CODE — Share with co-interviewers</div>
+            <span class="session-code" id="sessionCodeDisplay">—</span>
+            <div style="font-size:11px;color:var(--gray-500);">Anyone with this code can join and collaborate in real-time</div>
+          </div>
+
+          <div style="font-size:13px;font-weight:700;color:var(--gray-700);margin-bottom:10px;">Main Responsibilities</div>
+          <div class="overview-grid">
+            <div class="overview-item"><div class="overview-item-icon">📋</div><div class="overview-item-title">Review & Verify</div><div class="overview-item-desc">Check customer identities and documents for fraud</div></div>
+            <div class="overview-item"><div class="overview-item-icon">🚩</div><div class="overview-item-title">Identify Red Flags</div><div class="overview-item-desc">Spot fake or suspicious documents</div></div>
+            <div class="overview-item"><div class="overview-item-icon">⚖️</div><div class="overview-item-title">Make Decisions</div><div class="overview-item-desc">Approve or reject customers based on risk assessment</div></div>
+            <div class="overview-item"><div class="overview-item-icon">💬</div><div class="overview-item-title">Communicate</div><div class="overview-item-desc">Contact customers and escalate complicated cases</div></div>
+          </div>
+          <div class="overview-why">
+            <div class="overview-why-title">⭐ Why This Role Matters</div>
+            <div class="overview-why-text">This position serves as the first line of defense against fraud and money laundering. If selected, you will directly contribute to keeping our platform secure and protecting our customers.</div>
+          </div>
+        </div>
+        <div class="nav-buttons">
+          <div></div>
+          <button class="btn-primary" onclick="showSection('screening')">Start Interview →</button>
+        </div>
+      </div>
+
+      <!-- SCREENING -->
+      <div class="section-card" id="section-screening">
+        <div class="section-header">
+          <div class="section-icon" style="background:#DBEAFE;">📍</div>
+          <div>
+            <div class="section-title">Screening Questions</div>
+            <div class="section-desc">Proximity & Commute · Commitment & Stability · Schedule Flexibility<br>All must score ≥3 to continue to values assessment.</div>
+          </div>
+          <div class="section-meta"><div class="section-meta-label">Questions</div><div class="section-meta-val" style="color:var(--screening)">1–6</div></div>
+        </div>
+        <div class="question-list" id="ql-screening"></div>
+        <div class="nav-buttons">
+          <button class="btn-secondary" onclick="showSection('overview')">← Overview</button>
+          <button class="btn-primary" onclick="showSection('v1')">Next: We Get It Done →</button>
+        </div>
+      </div>
+
+      <!-- VALUE 1 -->
+      <div class="section-card" id="section-v1">
+        <div class="section-header">
+          <div class="section-icon" style="background:#EDE9FE;">💪</div>
+          <div>
+            <div class="section-title">We Get It Done</div>
+            <div class="section-desc">Strong focus on action and being resilient in challenging situations. Can prioritize, adapt quickly, and stay motivated under pressure.</div>
+          </div>
+          <div class="section-meta"><div class="section-meta-label">Questions</div><div class="section-meta-val" style="color:var(--v1)">7–9</div></div>
+        </div>
+        <div class="question-list" id="ql-v1"></div>
+        <div class="nav-buttons">
+          <button class="btn-secondary" onclick="showSection('screening')">← Screening</button>
+          <button class="btn-primary" onclick="showSection('v2')">Next: No Drama →</button>
+        </div>
+      </div>
+
+      <!-- VALUE 2 -->
+      <div class="section-card" id="section-v2">
+        <div class="section-header">
+          <div class="section-icon" style="background:#FCE7F3;">🌸</div>
+          <div>
+            <div class="section-title">No Drama, Good Karma</div>
+            <div class="section-desc">No room for stirring up drama. We value a positive work environment, good communication, and people who handle conflicts professionally and respectfully.</div>
+          </div>
+          <div class="section-meta"><div class="section-meta-label">Questions</div><div class="section-meta-val" style="color:var(--v2)">10–12</div></div>
+        </div>
+        <div class="question-list" id="ql-v2"></div>
+        <div class="nav-buttons">
+          <button class="btn-secondary" onclick="showSection('v1')">← We Get It Done</button>
+          <button class="btn-primary" onclick="showSection('v3')">Next: Customer > Team →</button>
+        </div>
+      </div>
+
+      <!-- VALUE 3 -->
+      <div class="section-card" id="section-v3">
+        <div class="section-header">
+          <div class="section-icon" style="background:#FEF3C7;">🏆</div>
+          <div>
+            <div class="section-title">Customer > Team > Ego</div>
+            <div class="section-desc">Customers are the most important. We value teamwork and collaborative problem-solving. We avoid ego-driven decisions and prioritize what's best for customers and the team.</div>
+          </div>
+          <div class="section-meta"><div class="section-meta-label">Questions</div><div class="section-meta-val" style="color:var(--v3)">13–16</div></div>
+        </div>
+        <div class="question-list" id="ql-v3"></div>
+        <div class="nav-buttons">
+          <button class="btn-secondary" onclick="showSection('v2')">← No Drama</button>
+          <button class="btn-primary" onclick="showSection('exercises')">Next: Exercises →</button>
+        </div>
+      </div>
+
+      <!-- EXERCISES -->
+      <div class="section-card" id="section-exercises">
+        <div class="section-header">
+          <div class="section-icon" style="background:#D1FAE5;">🎯</div>
+          <div>
+            <div class="section-title">Presentation Exercises</div>
+            <div class="section-desc">Share your screen with the candidate. Present each exercise separately. Observe attention to detail, speed, and accuracy.</div>
+          </div>
+          <div class="section-meta"><div class="section-meta-label">Exercises</div><div class="section-meta-val" style="color:var(--success)">1–2</div></div>
+        </div>
+        <div class="question-list" id="ql-exercises"></div>
+        <div class="nav-buttons">
+          <button class="btn-secondary" onclick="showSection('v3')">← Customer > Team</button>
+          <button class="btn-primary" onclick="showSection('v4')">Next: It's Not Just a Job →</button>
+        </div>
+      </div>
+
+      <!-- VALUE 4 -->
+      <div class="section-card" id="section-v4">
+        <div class="section-header">
+          <div class="section-icon" style="background:#D1FAE5;">🚀</div>
+          <div>
+            <div class="section-title">It's Not Just a Job. It's a Revolution.</div>
+            <div class="section-desc">We believe our work has real impact. Everyone contributes to protecting customers and maintaining the integrity of our platform. We value people who are curious, take ownership, and want to be part of something meaningful.</div>
+          </div>
+          <div class="section-meta"><div class="section-meta-label">Questions</div><div class="section-meta-val" style="color:var(--v4)">17–22</div></div>
+        </div>
+        <div class="question-list" id="ql-v4"></div>
+        <div class="nav-buttons">
+          <button class="btn-secondary" onclick="showSection('exercises')">← Exercises</button>
+          <button class="btn-primary" onclick="showSection('decision')">View Hiring Decision →</button>
+        </div>
+      </div>
+
+      <!-- DECISION -->
+      <div class="section-card" id="section-decision">
+        <div class="section-header">
+          <div class="section-icon" style="background:var(--gray-100);">⚖️</div>
+          <div>
+            <div class="section-title">Hiring Decision</div>
+            <div class="section-desc">Review all scores and red flags to make your final hiring recommendation.</div>
+          </div>
+        </div>
+        <div style="padding:22px;"><div id="decisionContent"></div></div>
+        <div class="nav-buttons">
+          <button class="btn-secondary" onclick="showSection('v4')">← It's Not Just a Job</button>
+          <button class="btn-primary" onclick="goToLanding()">↺ New Interview</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// QUESTION DATA
+// ============================================================
+const questions = {
+  screening: [
+    { id: 1, num: 1, section: 'screening', text: "What's your estimated one-way commute time to Plaza Merliot during peak hours? What's your primary mode of transportation?", criteria: [{score:1,label:'>60 minutes with no backup, or uncertain'},{score:3,label:'45–60 minutes, some transportation options'},{score:5,label:'<45 minutes, reliable primary method'}] },
+    { id: 2, num: 2, section: 'screening', text: "Do you have a backup transportation plan if your primary method fails?", criteria: [{score:1,label:'No backup plan'},{score:3,label:'Has thought about it but vague'},{score:5,label:'Clear alternative ready (carpool, public transport, other)'}] },
+    { id: 3, num: 3, section: 'screening', text: "Have you visited or driven to Plaza Merliot before? Are you familiar with the area?", criteria: [{score:1,label:'No, unfamiliar with area'},{score:3,label:'Vaguely familiar'},{score:5,label:'Yes, knows area well, familiar with routes'}] },
+    { id: 4, num: 4, section: 'screening', text: "Are you comfortable working on-site every day, covering weekends/shifts occasionally, with 95%+ attendance required?", criteria: [{score:1,label:'Says "no" or reluctant'},{score:3,label:'Yes, but with reservations'},{score:5,label:'Clear yes, upbeat about flexibility'}] },
+    { id: 5, num: 5, section: 'screening', text: "Are you currently studying or planning to enroll in classes within the next year? Do you have other major time commitments?", criteria: [{score:1,label:'Yes, with demanding schedule / multiple conflicts'},{score:3,label:'Some commitments but manageable'},{score:5,label:'No studies planned, fully available'}] },
+    { id: 6, num: 6, section: 'screening', text: "What circumstances would make you consider leaving a job before 6 months?", criteria: [{score:1,label:'Multiple vague reasons / "if I find something better"'},{score:3,label:'Some reasonable concerns'},{score:5,label:'Committed to staying; only realistic deal-breakers mentioned'}] }
+  ],
+  v1: [
+    { id: 7, num: 7, section: 'v1', text: "You have 5 tasks but only time for 3, and you get 2 urgent interruptions. How do you decide what to do and communicate your decisions?", criteria: [{score:1,label:'Gets overwhelmed, no clear system'},{score:3,label:'Can handle it but struggles'},{score:5,label:'Clear criteria, adapts without panic, communicates status'}] },
+    { id: 8, num: 8, section: 'v1', text: "This job involves reviewing documents all day. How do you stay focused and positive doing repetitive, detailed work?", criteria: [{score:1,label:"Admits it's too hard, no strategy"},{score:3,label:'Acknowledges challenge, some coping methods'},{score:5,label:'Has clear strategies, positive mindset, finds work meaningful'}] },
+    { id: 9, num: 9, section: 'v1', text: "Tell me about a time when something didn't go according to plan and you had to change your approach.", criteria: [{score:1,label:'Got stuck, gave up, blamed circumstances'},{score:3,label:'Adapted eventually but struggled'},{score:5,label:'Quickly adapted, learned from it, stayed focused'}] }
+  ],
+  v2: [
+    { id: 10, num: 10, section: 'v2', core: true, text: "Tell me about a time you made a mistake at work. How did you communicate it, who did you tell, and what did you do to fix it?", criteria: [{score:1,label:'Blames others, hides it, defensive'},{score:3,label:'Owns it but communication was unclear'},{score:5,label:'Owns it, communicated clearly, fixed promptly, learned from it'}] },
+    { id: 11, num: 11, section: 'v2', core: true, text: "You identify a fraudulent document. Your supervisor says 'just approve it, we need to hit our numbers.' What do you do?", criteria: [{score:1,label:'Would approve/take shortcut'},{score:3,label:'Would refuse but unsure how to handle it'},{score:5,label:'Refuses professionally, documents, escalates'}] },
+    { id: 12, num: 12, section: 'v2', text: "Tell me about a time a colleague disagreed with your idea. How did you handle it?", criteria: [{score:1,label:'Got defensive, dismissed their view'},{score:3,label:'Accepted it but reluctant'},{score:5,label:'Listened openly, respected their input, adapted if needed'}] }
+  ],
+  v3: [
+    { id: 13, num: 13, section: 'v3', text: "What would you look for on an ID to tell if it's fake or been tampered with?", criteria: [{score:1,label:"Doesn't know what to check"},{score:3,label:'Knows some basics'},{score:5,label:'Checks multiple elements (security features, hologram, signature, dates, material)'}] },
+    { id: 14, num: 14, section: 'v3', text: "Name on passport differs slightly from utility bill (e.g., middle initial missing). How would you proceed?", criteria: [{score:1,label:'Would just approve/reject without investigation'},{score:3,label:'Would flag it but unsure how to proceed'},{score:5,label:'Would investigate (name changes, signatures), request clarification, assess legitimacy'}] },
+    { id: 15, num: 15, section: 'v3', text: "A customer says source of funds is 'personal savings' for a very large transaction. What would you request or investigate?", criteria: [{score:1,label:'Would accept at face value'},{score:3,label:'Would ask for some info but unclear what'},{score:5,label:'Would probe (bank statements, business docs, transaction history), assess risk, document reasoning'}] },
+    { id: 16, num: 16, section: 'v3', text: "Tell us about the toughest customer relationship you've had. What made it difficult and how did you handle it?", criteria: [{score:1,label:'Avoided or got frustrated/defensive'},{score:3,label:'Managed but with difficulty'},{score:5,label:'Remained professional, empathetic, found solutions'}] }
+  ],
+  exercises: [
+    { id: 'ex1', num: 'Ex1', section: 'exercises', isExercise: true, title: 'Exercise 1: Address Comparison & Discrepancy Spotting', instruction: "I'm going to share two addresses on your screen. Your task is to carefully compare them and identify all the differences.", note: '<strong>Interviewer Note:</strong> There are 8 differences between the two addresses. Provide candidates with 30 seconds to watch and 60 seconds to respond.', criteria: [{score:1,label:'Finds 1–3 differences (lacks attention to detail)'},{score:2,label:'Finds 4–5 differences (acceptable but misses some)'},{score:3,label:'Finds 6–8 differences (good to excellent attention to detail)'}], maxScore: 3 },
+    { id: 'ex2', num: 'Ex2', section: 'exercises', isExercise: true, title: 'Exercise 2: Document Review & Error Identification', instruction: "I'm going to share a document with you. Your task is to carefully review it and identify all the errors, inconsistencies, or anything unusual. Share your findings as you spot them.", note: '<strong>Interviewer Note:</strong> There are 10 erroneous data points in this document. Do not provide time to read and then answer; findings should be shared as the candidate spots them. Provide candidates with 1 minute.', criteria: [{score:1,label:'Finds 0–3 errors (significant gaps in attention)'},{score:2,label:'Finds 4–7 errors (good but incomplete)'},{score:3,label:'Finds 8–10 errors (excellent detail orientation and critical thinking)'}], maxScore: 3 }
+  ],
+  v4: [
+    { id: 17, num: 17, section: 'v4', text: "What do you understand about this job, and what impact do you think it has?", criteria: [{score:1,label:'Vague, no sense of purpose'},{score:3,label:'Mentions basic tasks'},{score:5,label:'Mentions fraud detection, customer protection, compliance impact'}] },
+    { id: 18, num: 18, section: 'v4', text: "Why are you interested in THIS role at TELUS Digital? What appeals to you about it?", criteria: [{score:1,label:'Generic, pay-focused'},{score:3,label:'Some interest in role/company'},{score:5,label:'Specific reasons (compliance, fraud prevention, company values, impact)'}] },
+    { id: 19, num: 19, section: 'v4', text: "Tell me about something you've learned recently (work or personal). Why did you decide to learn about it?", criteria: [{score:1,label:'Nothing recent, forced learning only'},{score:3,label:'Learned something but minimal motivation'},{score:5,label:'Actively learning, articulates why it matters, self-motivated, genuinely curious'}] },
+    { id: 20, num: 20, section: 'v4', text: "What are your professional goals for the next 1–2 years? And looking at your work history, why did you leave each job?", criteria: [{score:1,label:'Multiple quick exits, blames employers, no direction'},{score:3,label:'Some logical reasons, vague future plans'},{score:5,label:'Clear progression, stays for growth, leaves for good reason, articulate goals'}] },
+    { id: 21, num: 21, section: 'v4', text: "What's important to you in a job? What would make you feel successful?", criteria: [{score:1,label:'Money only, no real thought'},{score:3,label:'Some values mentioned but vague'},{score:5,label:'Clear values (learning, impact, security, team, purpose) aligned with role'}] },
+    { id: 22, num: 22, section: 'v4', text: "What are your expectations of this company and your team lead? What support would help you succeed?", criteria: [{score:1,label:'Unrealistic or entitled expectations'},{score:3,label:'Some reasonable expectations but vague'},{score:5,label:'Realistic, clear, understands mutual responsibility'}] }
+  ]
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let sessionId = null;
+let interviewerName = '';
+let scores = {};
+let notes = {};
+let redFlags = {};
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+let noteSaveTimers = {};
+
+const COLORS = ['#4F46E5','#EC4899','#F59E0B','#10B981','#3B82F6','#8B5CF6','#EF4444','#06B6D4'];
+
+// ============================================================
+// SESSION MANAGEMENT
+// ============================================================
+function generateCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+
+function createSession() {
+  const name = document.getElementById('interviewerName').value.trim();
+  if (!name) { showToast('⚠️ Please enter your name first'); return; }
+  interviewerName = name;
+
+  const code = generateCode();
+  sessionId = 'interview_' + code;
+
+  const sessionData = {
+    code: code,
+    created: Date.now(),
+    scores: {},
+    notes: {},
+    redFlags: {}
+  };
+
+  localStorage.setItem(sessionId, JSON.stringify(sessionData));
+  startApp(code, sessionData);
+}
+
+function joinSession() {
+  const name = document.getElementById('interviewerName').value.trim();
+  const code = document.getElementById('joinCode').value.trim().toUpperCase();
+
+  if (!name) { showToast('⚠️ Please enter your name first'); return; }
+  if (code.length < 6) { showJoinError('Please enter a 6-character session code'); return; }
+
+  interviewerName = name;
+  const sid = 'interview_' + code;
+
+  const stored = localStorage.getItem(sid);
+  if (!stored) { showJoinError('Session not found. Check the code and try again.'); return; }
+
+  const data = JSON.parse(stored);
+  sessionId = sid;
+
+  scores = data.scores || {};
+  notes = data.notes || {};
+  redFlags = data.redFlags || {};
+
+  startApp(code, data);
+}
+
+function focusJoin() {
+  document.getElementById('joinCode').focus();
+}
+
+function showJoinError(msg) {
+  const el = document.getElementById('joinError');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function startApp(code, data) {
+  document.getElementById('landingPage').style.display = 'none';
+  document.getElementById('mainApp').classList.add('visible');
+  document.getElementById('headerRight').style.display = 'flex';
+  document.getElementById('sessionBadge').textContent = code;
+  document.getElementById('sessionCodeDisplay').textContent = code;
+  document.getElementById('sessionInfoBlock').style.display = 'block';
+
+  scores = data.scores || {};
+  notes = data.notes || {};
+  redFlags = data.redFlags || {};
+
+  renderAll();
+  applyStoredData();
+  updateScoreSummary();
+  updateRedFlagCount();
+  updateProgress();
+  updateDecision();
+
+  // Auto-save on changes
+  setInterval(saveToDb, 2000);
+}
+
+function goToLanding() {
+  sessionId = null;
+  scores = {}; notes = {}; redFlags = {};
+  document.getElementById('landingPage').style.display = 'block';
+  document.getElementById('mainApp').classList.remove('visible');
+  document.getElementById('headerRight').style.display = 'none';
+}
+
+// ============================================================
+// SAVE TO LOCALSTORAGE
+// ============================================================
+function saveToDb() {
+  if (!sessionId) return;
+  try {
+    const data = JSON.parse(localStorage.getItem(sessionId)) || {};
+    data.scores = scores;
+    data.notes = notes;
+    data.redFlags = redFlags;
+    localStorage.setItem(sessionId, JSON.stringify(data));
+  } catch(e) {}
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderAll() {
+  renderQuestions('screening', 'ql-screening');
+  renderQuestions('v1', 'ql-v1');
+  renderQuestions('v2', 'ql-v2');
+  renderQuestions('v3', 'ql-v3');
+  renderQuestions('exercises', 'ql-exercises');
+  renderQuestions('v4', 'ql-v4');
+}
+
+function renderQuestions(sectionKey, containerId) {
+  const container = document.getElementById(containerId);
+  const qs = questions[sectionKey];
+  if (!container || !qs) return;
+  container.innerHTML = '';
+
+  qs.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'qcard-' + q.id;
+
+    if (q.isExercise) {
+      const maxScore = q.maxScore || 3;
+      const scoreBtns = [1,2,3].map(s => '<button class="score-btn" id="sbtn-' + q.id + '-' + s + '" onclick="setScore(\'' + q.id + '\', ' + s + ', ' + maxScore + ')">' + s + '</button>').join('');
+      const criteriaHtml = q.criteria.map(c => '<div class="criteria-item c-ex"><span class="criteria-score">' + c.score + '</span><span>' + c.label + '</span></div>').join('');
+
+      card.innerHTML = '<div class="question-header" onclick="toggleQuestion(\'' + q.id + '\')"><div class="q-num exercise">' + q.num + '</div><div class="q-text">' + q.title + '</div><span class="q-badge exercise">EXERCISE</span><div class="score-display empty" id="sd-' + q.id + '">—</div><span class="q-expand-icon">▼</span></div><div class="question-body" id="qbody-' + q.id + '"><div class="exercise-card"><div class="exercise-instruction">"' + q.instruction + '"</div><div class="exercise-note">' + q.note + '</div></div><div class="scoring-section"><div class="scoring-title">Score (1–3)</div><div class="score-options">' + scoreBtns + '</div><div class="score-labels"><div class="score-label-item">Poor</div><div class="score-label-item">Acceptable</div><div class="score-label-item">Excellent</div></div></div><div class="divider"></div><div class="scoring-title">Scoring Criteria</div><div class="criteria-list">' + criteriaHtml + '</div><div class="notes-label" style="margin-top:10px;">Interviewer Notes</div><textarea class="notes-area" id="notes-' + q.id + '" placeholder="Add notes here..." oninput="scheduleNoteSave(\'' + q.id + '\', this.value)"></textarea><label class="red-flag-toggle"><input type="checkbox" id="rf-' + q.id + '" onchange="toggleRedFlag(\'' + q.id + '\', this.checked)"><div class="toggle-pill"></div>🚩 Mark as Red Flag</label></div>';
+    } else {
+      const scoreBtns = [1,2,3,4,5].map(s => '<button class="score-btn" id="sbtn-' + q.id + '-' + s + '" onclick="setScore(\'' + q.id + '\', ' + s + ', 5)">' + s + '</button>').join('');
+      const criteriaHtml = q.criteria.map(c => {
+        const cls = c.score === 1 ? 'c1' : c.score === 3 ? 'c3' : 'c5';
+        return '<div class="criteria-item ' + cls + '"><span class="criteria-score">' + c.score + '</span><span>' + c.label + '</span></div>';
+      }).join('');
+      const coreBadge = q.core ? '<span class="q-badge core">⭐ CORE</span>' : '';
+
+      card.innerHTML = '<div class="question-header" onclick="toggleQuestion(\'' + q.id + '\')"><div class="q-num' + (q.core ? ' core' : '') + '">' + q.num + '</div><div class="q-text">' + q.text + '</div>' + coreBadge + '<div class="score-display empty" id="sd-' + q.id + '">—</div><span class="q-expand-icon">▼</span></div><div class="question-body" id="qbody-' + q.id + '"><div class="scoring-section"><div class="scoring-title">Score (1–5)</div><div class="score-options">' + scoreBtns + '</div><div class="score-labels"><div class="score-label-item">Poor</div><div class="score-label-item"></div><div class="score-label-item">Acceptable</div><div class="score-label-item"></div><div class="score-label-item">Excellent</div></div></div><div class="divider"></div><div class="scoring-title">Scoring Criteria</div><div class="criteria-list">' + criteriaHtml + '</div><div class="notes-label" style="margin-top:10px;">Interviewer Notes</div><textarea class="notes-area" id="notes-' + q.id + '" placeholder="Add notes here..." oninput="scheduleNoteSave(\'' + q.id + '\', this.value)"></textarea><label class="red-flag-toggle"><input type="checkbox" id="rf-' + q.id + '" onchange="toggleRedFlag(\'' + q.id + '\', this.checked)"><div class="toggle-pill"></div>🚩 Mark as Red Flag</label></div>';
+    }
+
+    container.appendChild(card);
+  });
+}
+
+function applyStoredData() {
+  const allQs = Object.values(questions).flat();
+  allQs.forEach(q => {
+    const s = scores[q.id];
+    const maxScore = q.isExercise ? 3 : 5;
+    if (s !== undefined) {
+      for (let i = 1; i <= maxScore; i++) {
+        const btn = document.getElementById('sbtn-' + q.id + '-' + i);
+        if (btn) { btn.className = 'score-btn'; if (i === s) btn.classList.add('selected-' + i); }
+      }
+      const sd = document.getElementById('sd-' + q.id);
+      if (sd) { sd.className = 'score-display s' + Math.min(s, 5); sd.textContent = s; }
+      const card = document.getElementById('qcard-' + q.id);
+      if (card) card.classList.add('scored');
+    }
+
+    const noteEl = document.getElementById('notes-' + q.id);
+    if (noteEl && notes[q.id] !== undefined && noteEl.value !== notes[q.id]) noteEl.value = notes[q.id];
+
+    const rfEl = document.getElementById('rf-' + q.id);
+    if (rfEl) rfEl.checked = !!redFlags[q.id];
+  });
+}
+
+// ============================================================
+// SCORING
+// ============================================================
+function setScore(qId, score, maxScore) {
+  scores[qId] = score;
+
+  for (let s = 1; s <= maxScore; s++) {
+    const btn = document.getElementById('sbtn-' + qId + '-' + s);
+    if (btn) { btn.className = 'score-btn'; if (s === score) btn.classList.add('selected-' + s); }
+  }
+
+  const sd = document.getElementById('sd-' + qId);
+  if (sd) { sd.className = 'score-display s' + Math.min(score, 5); sd.textContent = score; }
+
+  const card = document.getElementById('qcard-' + qId);
+  if (card) card.classList.add('scored');
+
+  updateScoreSummary();
+  updateProgress();
+  updateDecision();
+  saveToDb();
+}
+
+function scheduleNoteSave(qId, val) {
+  notes[qId] = val;
+  if (noteSaveTimers[qId]) clearTimeout(noteSaveTimers[qId]);
+  noteSaveTimers[qId] = setTimeout(() => saveToDb(), 1500);
+}
+
+function toggleRedFlag(qId, checked) {
+  redFlags[qId] = checked;
+  updateRedFlagCount();
+  updateDecision();
+  saveToDb();
+}
+
+function updateRedFlagCount() {
+  const count = Object.values(redFlags).filter(v => v).length;
+  const el = document.getElementById('redFlagCount');
+  el.textContent = count;
+  el.style.color = count >= 3 ? 'var(--danger)' : count > 0 ? 'var(--warning)' : 'var(--gray-400)';
+}
+
+function getSectionAvg(sectionKey) {
+  const qs = questions[sectionKey];
+  if (!qs) return null;
+  const scored = qs.filter(q => scores[q.id] !== undefined);
+  if (scored.length === 0) return null;
+  return scored.reduce((a, q) => a + scores[q.id], 0) / scored.length;
+}
+
+function updateScoreSummary() {
+  const sections = [
+    { key: 'screening', barId: 'bar-screening', valId: 'val-screening', max: 5 },
+    { key: 'v1', barId: 'bar-v1', valId: 'val-v1', max: 5 },
+    { key: 'v2', barId: 'bar-v2', valId: 'val-v2', max: 5 },
+    { key: 'v3', barId: 'bar-v3', valId: 'val-v3', max: 5 },
+    { key: 'exercises', barId: 'bar-ex', valId: 'val-ex', max: 3 },
+    { key: 'v4', barId: 'bar-v4', valId: 'val-v4', max: 5 }
+  ];
+  sections.forEach(s => {
+    const avg = getSectionAvg(s.key);
+    const bar = document.getElementById(s.barId);
+    const val = document.getElementById(s.valId);
+    if (avg !== null) { bar.style.width = (avg / s.max * 100) + '%'; val.textContent = avg.toFixed(1); }
+    else { bar.style.width = '0%'; val.textContent = '—'; }
+  });
+}
+
+function updateProgress() {
+  const allQs = Object.values(questions).flat();
+  const done = allQs.filter(q => scores[q.id] !== undefined).length;
+  document.getElementById('progressBar').style.width = (done / allQs.length * 100) + '%';
+}
+
+// ============================================================
+// DECISION
+// ============================================================
+function updateDecision() {
+  const content = document.getElementById('decisionContent');
+  if (!content) return;
+
+  const sAvg = getSectionAvg('screening');
+  const v1Avg = getSectionAvg('v1');
+  const v2Avg = getSectionAvg('v2');
+  const v3Avg = getSectionAvg('v3');
+  const exAvg = getSectionAvg('exercises');
+  const v4Avg = getSectionAvg('v4');
+  const flagCount = Object.values(redFlags).filter(v => v).length;
+  const allScored = [sAvg, v1Avg, v2Avg, v3Avg, exAvg, v4Avg].every(v => v !== null);
+
+  let verdict = 'pending', verdictTitle = '⏳ Pending', verdictSub = 'Complete all sections to see the hiring recommendation.';
+
+  if (allScored) {
+    const passes = [sAvg >= 3, v1Avg >= 3, v2Avg >= 3, v3Avg >= 2.5, exAvg >= 2, v4Avg >= 3, flagCount < 3];
+    const q10ok = !scores[10] || scores[10] >= 2;
+    const q11ok = !scores[11] || scores[11] >= 2;
+    passes.push(q10ok, q11ok);
+
+    if (passes.every(Boolean)) {
+      verdict = 'pass'; verdictTitle = '✅ Recommend to Advance'; verdictSub = 'Candidate meets all thresholds. No critical red flags detected.';
+    } else {
+      verdict = 'fail'; verdictTitle = '❌ Do Not Advance';
+      const reasons = [];
+      if (sAvg < 3) reasons.push('Screening below threshold');
+      if (v1Avg < 3) reasons.push('We Get It Done below 3.0');
+      if (v2Avg < 3) reasons.push('No Drama below 3.0');
+      if (v3Avg < 2.5) reasons.push('Customer > Team below 2.5');
+      if (exAvg < 2) reasons.push('Exercises below 2.0');
+      if (v4Avg < 3) reasons.push("It's Not Just a Job below 3.0");
+      if (flagCount >= 3) reasons.push(flagCount + ' red flags detected');
+      if (!q10ok || !q11ok) reasons.push('Ethics/integrity concern (Q10 or Q11)');
+      verdictSub = reasons.join(' · ');
+    }
+  }
+
+  const rows = [
+    { label: 'Screening', avg: sAvg, threshold: 3, max: 5 },
+    { label: 'We Get It Done', avg: v1Avg, threshold: 3, max: 5 },
+    { label: 'No Drama, Good Karma', avg: v2Avg, threshold: 3, max: 5 },
+    { label: 'Customer > Team > Ego', avg: v3Avg, threshold: 2.5, max: 5 },
+    { label: 'Exercises', avg: exAvg, threshold: 2, max: 3 },
+    { label: "It's Not Just a Job", avg: v4Avg, threshold: 3, max: 5 }
+  ];
+
+  const tableRows = rows.map(r => {
+    const pass = r.avg !== null && r.avg >= r.threshold;
+    const icon = r.avg === null ? '⏳' : pass ? '✅' : '❌';
+    const color = r.avg === null ? 'var(--gray-400)' : pass ? 'var(--success)' : 'var(--danger)';
+    return '<tr style="border-bottom:1px solid var(--gray-100);"><td style="padding:9px 0;font-size:12px;color:var(--gray-700);font-weight:500;">' + r.label + '</td><td style="padding:9px 0;text-align:center;font-size:12px;color:' + color + ';font-weight:700;">' + (r.avg !== null ? r.avg.toFixed(1) : '—') + '</td><td style="padding:9px 0;text-align:center;font-size:11px;color:var(--gray-400);">≥' + r.threshold + '</td><td style="padding:9px 0;text-align:center;font-size:15px;">' + icon + '</td></tr>';
+  }).join('');
+
+  content.innerHTML = '<table style="width:100%;border-collapse:collapse;margin-bottom:16px;"><thead><tr style="border-bottom:2px solid var(--gray-200);"><th style="padding:7px 0;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--gray-400);">Section</th><th style="padding:7px 0;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--gray-400);">Score</th><th style="padding:7px 0;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--gray-400);">Min</th><th style="padding:7px 0;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--gray-400);">Status</th></tr></thead><tbody>' + tableRows + '</tbody></table><div style="display:flex;gap:10px;margin-bottom:14px;font-size:12px;"><div style="flex:1;padding:10px;background:var(--gray-50);border-radius:7px;border:1px solid var(--gray-200);"><div style="font-weight:700;color:var(--danger);margin-bottom:3px;">🚩 Red Flags: ' + flagCount + '</div><div style="color:var(--gray-500);font-size:11px;">≥3 flags = recommend rejection</div></div><div style="flex:1;padding:10px;background:var(--gray-50);border-radius:7px;border:1px solid var(--gray-200);"><div style="font-weight:700;color:var(--gray-700);margin-bottom:3px;">⭐ Ethics (Q10 & Q11)</div><div style="color:var(--gray-500);font-size:11px;">Core integrity — must not show dishonesty</div></div></div><div class="verdict-banner ' + verdict + '"><div class="verdict-title">' + verdictTitle + '</div><div class="verdict-sub">' + verdictSub + '</div></div>';
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showSection(sectionId) {
+  document.querySelectorAll('.section-card').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('section-' + sectionId);
+  if (target) target.classList.add('active');
+  const navTarget = document.getElementById('nav-' + sectionId);
+  if (navTarget) navTarget.classList.add('active');
+  if (sectionId === 'decision') updateDecision();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleQuestion(id) {
+  const body = document.getElementById('qbody-' + id);
+  const card = document.getElementById('qcard-' + id);
+  if (body.classList.contains('open')) { body.classList.remove('open'); card.classList.remove('open'); }
+  else { body.classList.add('open'); card.classList.add('open'); }
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval); timerRunning = false;
+    document.getElementById('timerBtn').textContent = '▶ Resume';
+    document.getElementById('timerDisplay').className = 'timer-display paused';
+  } else {
+    timerInterval = setInterval(() => { timerSeconds++; updateTimerDisplay(); }, 1000);
+    timerRunning = true;
+    document.getElementById('timerBtn').textContent = '⏸ Pause';
+    document.getElementById('timerDisplay').className = 'timer-display running';
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval); timerRunning = false; timerSeconds = 0;
+  updateTimerDisplay();
+  document.getElementById('timerBtn').textContent = '▶ Start';
+  document.getElementById('timerDisplay').className = 'timer-display';
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+  const s = (timerSeconds % 60).toString().padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = m + ':' + s;
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.getElementById('joinCode').addEventListener('keydown', e => {
+  if (e.key === 'Enter') joinSession();
+});
+</script>
+</body>
+</html>
